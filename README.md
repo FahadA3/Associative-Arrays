@@ -35,31 +35,13 @@ On Java 11+ you can also skip the compile step with `java InventoryManager.java`
 At startup the program loads `items.txt` (or the file you named) and shows the menu:
 
 ```
-===== Inventory Menu =====
+    Inventory Menu  
 1. Display all items
 2. Search for an item
 3. Add or update an item
 4. Remove an item
 5. Load items from a file
 6. Quit
-```
-
-### Example session
-
-```
-Choose an option (1-6): 3
-Item name: Apples
-Cost (e.g. 2.49): 1.99
-Added Apples at $1.99.
-
-Choose an option (1-6): 3
-Item name: Milk
-Cost (e.g. 2.49): 3.49
-Updated Milk: $3.29 -> $3.49 (same key, so put() replaced the value).
-
-Choose an option (1-6): 2
-Item name to search for: milk
-"milk" is not in the inventory. (Keys are case-sensitive.)
 ```
 
 ## Functionality
@@ -85,15 +67,7 @@ Canned beans,1.29
 
 The program splits each line at the **last** comma, so an item name may itself contain a comma. Lines that can't be read are skipped with a message that gives the line number.
 
-## How it is implemented
-
-### Java's version of an associative array
-
-Java has no built-in associative-array syntax like Perl's `%hash` or Python's `dict`. Instead, the standard class library provides the `Map` interface and several implementations of it. This program uses `HashMap`, which is a hash table:
-
-```java
-private final Map<String, Double> inventory = new HashMap<>();
-```
+## Implementation```
 
 - **Key type `String`:** the item name.
 - **Value type `Double`:** the cost. Java generics can only hold object types, so the primitive `double` is automatically *boxed* into a `Double` object when it is stored and unboxed when it is read back.
@@ -108,17 +82,3 @@ private final Map<String, Double> inventory = new HashMap<>();
 | `removeItem(name)` | `inventory.remove(name)` | Returns the removed value, or `null` if there was nothing to remove. |
 | `displayAll()` | Loops over `inventory.entrySet()` | Each `Map.Entry` holds one key/value pair. Costs are formatted with `printf` as `$0.00`. |
 | `loadFromFile(fileName)` | `BufferedReader` with try-with-resources | Parses each line and calls `addItem`. The reader is closed automatically, even if an error occurs. |
-
-### Input handling
-
-- All keyboard input is read one whole line at a time with `Scanner.nextLine()`. This avoids the common bug where `nextInt()` or `nextDouble()` leaves a newline behind.
-- Costs are validated: text that isn't a number, or a negative cost, is rejected and the program asks again.
-- If standard input ends (for example when input is piped in from a file), the program exits cleanly instead of crashing.
-
-### Associative-array behavior this program demonstrates
-
-1. **Keys are unique.** Adding an item that already exists replaces its cost instead of creating a duplicate entry.
-2. **Lookup is by key, not position.** Items are found by name, not by index. In a hash table this lookup takes constant time on average.
-3. **No guaranteed order.** `HashMap` stores entries by the hash of each key, so the display order doesn't match the order in `items.txt`. For comparison, Python's `dict` keeps insertion order. In Java, `LinkedHashMap` keeps insertion order and `TreeMap` keeps keys sorted.
-4. **Keys are case-sensitive.** `"Milk"` and `"milk"` are different keys, because `String` equality and hash codes are case-sensitive.
-5. **The keys are stored.** Unlike a regular array, whose indices are implied by position, every key is stored alongside its value.
