@@ -1,0 +1,22 @@
+# Starting inventory for InventoryManager.java
+# Format: Name,Cost  (one item per line)
+Bread,2.49
+Milk,3.29
+Eggs,3.99
+Butter,4.49
+Rice,2.99
+Pasta,1.79
+Canned beans,1.29
+Tomato sauce,1.99
+Peanut butter,3.49
+Cereal,4.29
+Potato chips,3.79
+Chocolate bar,1.49
+Bottled water,0.99
+Orange juice,3.99
+Coffee,7.49
+Hand soap,2.49
+Toothpaste,3.29
+Paper towels,2.99
+Dish soap,2.79
+AA batteries,5.99
