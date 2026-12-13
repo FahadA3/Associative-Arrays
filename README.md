@@ -1,8 +1,4 @@
-# Fahad' Section
-
-**CS35000 Programming Language Design, Java 4Loopers, Purdue University Fort Wayne**
-
-This program shows how associative arrays work in Java by building a small store inventory. Each item name (the **key**) is paired with its cost (the **value**). You can display, search, add, update and remove items, and load items from a text file, all from an interactive menu that reads standard input.
+# Fahad's Section
 
 ## Files
 
@@ -67,7 +63,7 @@ Canned beans,1.29
 
 The program splits each line at the **last** comma, so an item name may itself contain a comma. Lines that can't be read are skipped with a message that gives the line number.
 
-## Implementation```
+## Implementation
 
 - **Key type `String`:** the item name.
 - **Value type `Double`:** the cost. Java generics can only hold object types, so the primitive `double` is automatically *boxed* into a `Double` object when it is stored and unboxed when it is read back.
