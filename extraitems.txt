@@ -1,0 +1,8 @@
+#Adds extra items for the inventory
+
+Pineapple,$3.99
+Cat Litter,$9.99
+Dog Food,$4.99
+Tuna Can,$3.49
+Cat Wand,$6.49
+Fish,$11.99
